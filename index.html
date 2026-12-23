@@ -10,6 +10,15 @@
 @media(min-width:1000px){.shell{display:grid;grid-template-columns:190px minmax(0,1fr);gap:25px;align-items:start}.nav{position:sticky;top:90px;margin:24px 0 0;padding:8px;background:var(--surface);display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.nav button{justify-content:flex-start;padding:12px 15px}.main{min-width:0}.hero{padding:35px;min-height:270px}.page{padding-top:25px}.stat .value{font-size:26px}.two-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:16px;align-items:start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 @media print{html{color-scheme:light!important}body{background:#fff;color:#111;font-size:11px}.shell{display:block;max-width:none;padding:0}.top,.nav,.toolbar,.btn,.icon-btn,.seg,.day-tabs,.del,.form-row,dialog,.screen-only,.footer,.filter{display:none!important}.page,.page[hidden]{display:block!important;animation:none;padding:14px 0}.hero,.total,.day-hero{background:#e8efed!important;color:#152b2c!important;box-shadow:none;min-height:0}.hero small,.hero .eyebrow,.hero .dates,.total small,.day-hero p{color:#333!important}.card,.alert{box-shadow:none;background:#fff!important;color:#111;border:1px solid #aaa;break-inside:avoid}.tag{background:#eee!important;color:#111!important}.muted,small,.event p,.status{color:#444!important}.grid,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.print-only{display:block!important}.screen-day{display:none!important}.section{break-inside:auto}.event{break-inside:avoid}.check-row{break-inside:avoid}input,textarea{border:0!important;background:none!important;color:#111!important}.page:not(:first-child){break-before:page}a{color:#222}}
+
+/* v2：實際分帳及天氣面板 */
+.weather-panel{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.wx-top{padding:17px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.wx-top h3{font-size:19px}.wx-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wx-controls select{max-width:132px;min-height:40px;border:1px solid var(--line);background:var(--sub);color:var(--ink);border-radius:10px;padding:6px 8px}
+.wx-body{padding:0 17px 17px}.wx-current{color:white;background:linear-gradient(125deg,#184752,#377980);border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.wx-current small{color:#d9f1f0}.wx-current strong{font-size:36px;line-height:1.1}.wx-current p{font-size:13px}.wx-forecast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.wx-day{border-radius:12px;padding:10px;background:var(--sub);border:1px solid var(--line);font-size:12px;min-width:0}.wx-day b{font-size:14px;display:block}.wx-small{font-size:12px;color:var(--muted);margin:7px 0}.wx-config{padding-top:12px}
+.ledger-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.person-card{padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--sub)}.person-card h3{display:flex;align-items:center;gap:7px}.person-dot{display:grid;place-items:center;background:var(--mark);color:var(--sea);width:32px;height:32px;border-radius:50%;font-size:15px}.person-total{font-size:21px;font-weight:850;line-height:1.3;margin:7px 0;overflow-wrap:anywhere}.net-in{color:var(--sea)}.net-out{color:var(--amber)}.person-meta{font-size:12px;color:var(--muted)}.ledger-rows{display:grid;gap:9px;margin:10px 0}.ledger-row{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--sub)}.ledger-row-head{display:flex;justify-content:space-between;gap:8px;align-items:start}.ledger-row-head b{overflow-wrap:anywhere}.ledger-row strong{white-space:nowrap}.ledger-row .toolbar{margin-top:8px}.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.split-person{border:1px solid var(--line);border-radius:12px;background:var(--sub);padding:10px;display:flex;align-items:center;gap:7px;min-width:0}.split-person label{font-weight:700;display:flex;align-items:center;gap:5px}.split-person input[type=checkbox]{width:24px;height:24px;accent-color:var(--sea);flex:none}.split-person input[type=number]{min-width:0;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px;border-radius:9px;font-size:16px}.transfer-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:11px 0}.transfer-row:last-child{border:0}.transfer-row b{font-size:17px}.ledger-message{color:var(--amber);font-size:13px;font-weight:700;min-height:20px;white-space:pre-line}.ledger-tabs{margin-top:13px}details.estimate{border:1px solid var(--line);padding:15px;border-radius:20px;margin-top:18px;background:var(--surface)}details.estimate>summary{cursor:pointer;font-weight:750;color:var(--sea)}details.estimate>div{margin-top:12px}.subheading{font-size:12px;color:var(--muted);margin:8px 0}
+@media(min-width:650px){.wx-forecast{grid-template-columns:repeat(4,minmax(0,1fr))}.ledger-summary,.split-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media print{.wx-controls,.ledger-edit,.ledger-row .toolbar,.transfer-row button{display:none!important}.weather-panel,.person-card,.ledger-row{background:#fff!important;color:#111!important}.wx-current{background:#e8efed!important;color:#111!important}.wx-current small{color:#333!important}details.estimate>div{display:block!important}}
+
 </style></head>
 <body>
 <header class="top"><div class="top-inner"><div class="brand"><div class="logo" aria-hidden="true">≈</div><div>澎湖・冬日慢行<small>PENGHU · FEB 2027</small></div></div><div class="top-tools"><button class="icon-btn" id="searchBtn" aria-label="搜尋">⌕</button><button class="icon-btn" id="themeBtn" aria-label="切換深淺色">☾</button><button class="icon-btn" id="toolsBtn" aria-label="設定與備份">⚙</button></div></div></header>
@@ -164,6 +173,9 @@ const TRIP_DATA = {
     ["澎湖海洋資源館：開放時間","https://phorh.phhcc.gov.tw/ch/home.jsp?id=19"],
     ["人事行政總處：2027 年放假公告","https://www.dgpa.gov.tw/information?pid=12983&uid=82"]
   ],
+  // 分帳固定 A–D 代稱；實際支出獨立於預估預算，不預先指定付款人。
+  members:["A","B","C","D"],
+  weather:{towns:{"馬公市":[23.565503,119.563094],"湖西鄉":[23.5841,119.6597],"白沙鄉":[23.6639,119.5988],"西嶼鄉":[23.6016,119.5063]},stationId:"467350",forecast:"F-D0047-047",observation:"O-A0001-001",official:"https://opendata.cwa.gov.tw/",web:"https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10016"},
   pages:[["overview","⌂","總覽"],["itinerary","☷","行程"],["stay","▣","住／車"],["checklist","✓","清單"],["budget","＄","分帳"]]
 };
 
@@ -176,7 +188,7 @@ const kind=t=>'<span class="tag">'+esc(t)+'</span>';
 const map=(t,label="Google Maps ↗")=>'<a class="btn small" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(t)+'">'+esc(label)+'</a>';
 const navigate=t=>'<a class="btn small ghost" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(t)+'&amp;travelmode=driving">導航 ↗</a>';
 const key="penghu-2027-trip-v1", clone=x=>JSON.parse(JSON.stringify(x)), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-const initial=()=>({version:1,theme:"auto",day:0,modes:["clear","clear","clear","clear"],tideDay:1,profile:clone(TRIP_DATA.profile),checks:Object.entries(TRIP_DATA.checklist).flatMap(([cat,items],c)=>items.map((text,i)=>({id:"d"+c+"-"+i,cat,text,done:false}))),budget:TRIP_DATA.budget.map((x,i)=>({...x,id:"b"+i})),dayNotes:["","","",""],carRates:["","","","6.5"]});
+const initial=()=>({version:1,theme:"auto",day:0,modes:["clear","clear","clear","clear"],tideDay:1,profile:clone(TRIP_DATA.profile),checks:Object.entries(TRIP_DATA.checklist).flatMap(([cat,items],c)=>items.map((text,i)=>({id:"d"+c+"-"+i,cat,text,done:false}))),budget:TRIP_DATA.budget.map((x,i)=>({...x,id:"b"+i})),dayNotes:["","","",""],carRates:["","","","6.5"],ledger:{expenses:[],transfers:[]},weatherTown:"馬公市"});
 const safeText=(v,max=1000)=>typeof v==="string"?v.slice(0,max):"";
 function normalize(raw){
  const d=initial(); if(!raw||typeof raw!=="object")return d;
@@ -189,6 +201,7 @@ function normalize(raw){
  const categories=Object.keys(TRIP_DATA.checklist);
  if(Array.isArray(raw.checks))d.checks=raw.checks.slice(0,500).filter(x=>x&&typeof x.text==="string"&&categories.includes(x.cat)).map(x=>({id:uid(),cat:x.cat,text:safeText(x.text,200),done:x.done===true}));
  if(Array.isArray(raw.budget))d.budget=raw.budget.slice(0,200).filter(x=>x&&typeof x.name==="string").map(x=>({id:uid(),name:safeText(x.name,100),amount:Math.round(Math.max(0,Math.min(100000000,Number(x.amount)||0))*100)/100,note:safeText(x.note,200)}));
+ d.ledger=normalizeLedger(raw.ledger); if(Object.keys(TRIP_DATA.weather.towns).includes(raw.weatherTown))d.weatherTown=raw.weatherTown;
  return d;
 }
 let storageOk=true,state;
@@ -217,6 +230,7 @@ function renderOverview(){
  section("出發前補充",'<div class="card"><div class="facts">'+TRIP_DATA.fields.filter(x=>x[0]!=="notes").map(([k,l])=>'<div class="fact"><span>'+esc(l)+'</span><span>'+esc(state.profile[k]||"[待填]")+'</span></div>').join("")+'</div><div class="toolbar"><button class="btn primary" data-tools>編輯旅程資訊</button></div>'+(state.profile.notes?'<div class="note">'+esc(state.profile.notes)+'</div>':"")+'</div>')+
  section("行前查詢",'<div class="card"><p class="muted tiny">所有景點時間、營業與航空規定出發前再確認。冬季路線是草案，非即時天候預報。</p><ul class="source-list">'+TRIP_DATA.sources.map(([label,url])=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a></li>').join("")+'</ul><p class="tiny muted">'+esc(TRIP_DATA.season)+'</p></div>');
  countdown();
+ renderWeather();
 }
 function countdown(){const elem=$("countdown");if(!elem)return;const now=Date.now(),start=Date.parse(TRIP_DATA.start),end=Date.parse(TRIP_DATA.end),delta=start-now;const dateParts=x=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(x).reduce((a,p)=>(a[p.type]=p.value,a),{});const t=dateParts(now),s=dateParts(start),days=Math.round((Date.UTC(+s.year,+s.month-1,+s.day)-Date.UTC(+t.year,+t.month-1,+t.day))/86400000);if(delta>0){elem.textContent=Math.max(0,days);$("countLabel").textContent=days?"天後出發":"今天出發";const hrs=Math.floor(delta/3600000),mins=Math.floor(delta/60000)%60;$("countDetail").textContent="距起飛 "+hrs+" 小時 "+mins+" 分"}else{elem.textContent=now<=end?"ON":"✓";$("countLabel").textContent=now<=end?"旅程進行中":"旅程已結束";$("countDetail").textContent=TRIP_DATA.dateLabel}}
 function eventHtml(item){const [time,title,stay,parking,env,desc,search]=item;return '<article class="event"><div class="event-time mono">'+esc(time)+'</div><div class="card"><h3>'+esc(title)+'</h3><div class="tags">'+kind(stay)+kind(env)+'<span class="tag '+(/較少|確認|現場/.test(parking)?"warn":"")+'">停車：'+esc(parking)+'</span></div><p>'+esc(desc)+'</p><div class="toolbar screen-only">'+map(search||title)+navigate(search||title)+'</div></div></article>';}
@@ -233,7 +247,7 @@ function renderStay(){const selected=state.profile.stayName;const filters=[["all
 function updateCarCompare(){const ids=["rate72","rateHour","rate4","rateH"],vals=ids.map(id=>$(id)?.value??"");if(!vals.every(v=>v!==""&&Number.isFinite(Number(v))&&Number(v)>=0)){if($("carCompare"))$("carCompare").textContent="輸入完整非負報價後比較；若店家加時進位請改填 7 小時。";return;}$("carCompare").textContent="72H＋加時："+money(+vals[0]+(+vals[1])*(+vals[3]))+"；4 天："+money(+vals[2])+"。"+((+vals[0]+(+vals[1])*(+vals[3]))===+vals[2]?"兩者同價。":"差額 "+money(Math.abs(+vals[0]+(+vals[1])*(+vals[3])-+vals[2]))+"，"+((+vals[0]+(+vals[1])*(+vals[3]))<+vals[2]?"72H＋加時較低。":"4 天方案較低。"))+" 仍要核對計費與接駁。";}
 function renderChecklist(){const p=progress(),pct=p.total?Math.round(p.done/p.total*100):0;$("checklist").innerHTML=head("行前與打包清單","勾選後自動儲存，可新增或刪除")+'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="kicker">準備完成度</div><h2 id="checkCount">'+p.done+' / '+p.total+'</h2></div><h2 id="checkPct">'+pct+'%</h2></div><div class="bar" id="checkBar" role="progressbar" aria-label="清單進度" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div style="width:'+pct+'%"></div></div><form id="addCheck" class="form-row"><select id="checkCat" aria-label="清單分類">'+Object.keys(TRIP_DATA.checklist).map(x=>'<option>'+esc(x)+'</option>').join("")+'</select><input id="checkText" maxlength="200" required placeholder="新增自訂項目" aria-label="新增項目"><button class="btn primary" type="submit">＋ 新增</button></form></div><div class="section grid two">'+Object.keys(TRIP_DATA.checklist).map(cat=>'<div class="card"><div class="section-title"><h3>'+esc(cat)+'</h3><small class="catcount" data-cat="'+esc(cat)+'">'+state.checks.filter(x=>x.cat===cat&&x.done).length+'/'+state.checks.filter(x=>x.cat===cat).length+'</small></div>'+state.checks.filter(x=>x.cat===cat).map(x=>'<div class="check-row '+(x.done?"done":"")+'"><label><input type="checkbox" data-check="'+esc(x.id)+'" '+(x.done?"checked":"")+'><span>'+esc(x.text)+'</span></label><button class="del" data-delete-check="'+esc(x.id)+'" aria-label="刪除 '+esc(x.text)+'">×</button></div>').join("")+'</div>').join("")+'</div>';}
 function updateCheckProgress(){const p=progress(),pct=p.total?Math.round(p.done/p.total*100):0;$("checkCount").textContent=p.done+" / "+p.total;$("checkPct").textContent=pct+"%";$("checkBar").setAttribute("aria-valuenow",pct);q("#checkBar>div").style.width=pct+"%";document.querySelectorAll(".catcount").forEach(el=>{const cat=el.dataset.cat;el.textContent=state.checks.filter(x=>x.cat===cat&&x.done).length+"/"+state.checks.filter(x=>x.cat===cat).length;});}
-function renderBudget(){$("budget").innerHTML=head("4 人 AA 分帳","只計共同費用；個人機票／購物自行另計")+'<div class="total"><div><small>全團合計</small><div class="money mono" id="sumAll">'+money(sum())+'</div></div><div><small>每人均分 · '+TRIP_DATA.people+' 人</small><div class="money mono" id="sumPerson">'+money(sum()/TRIP_DATA.people)+'</div></div></div><div class="section card"><div class="section-title"><h3>共同費用項目</h3><span class="tag warn">初始為估算，非實際報價</span></div><div class="tiny muted" style="display:grid;grid-template-columns:1fr 105px 42px;gap:7px"><span>項目</span><span style="text-align:right">全團金額（NT$）</span><span></span></div>'+state.budget.map(x=>'<div class="budget-item"><input aria-label="費用名稱" maxlength="100" data-budget-name="'+esc(x.id)+'" value="'+esc(x.name)+'"><input type="number" min="0" max="100000000" step="0.01" inputmode="decimal" data-budget-amount="'+esc(x.id)+'" aria-label="'+esc(x.name)+'金額" value="'+esc(x.amount)+'"><button class="del" data-delete-budget="'+esc(x.id)+'" aria-label="刪除 '+esc(x.name)+'">×</button>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div>').join("")+'<form id="addBudget" class="form-row"><input id="budgetName" maxlength="100" placeholder="新增費用名稱" required aria-label="新增費用名稱"><input id="budgetAmount" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" placeholder="金額" required aria-label="新增金額"><button class="btn primary" type="submit">＋ 新增</button></form><p class="note">住宿先以 NT$6,000 保守估算；租車的 NT$4,000–6,500 僅供試算，不代表實際市場或店家報價。請更新為實際含險與附加費報價。</p></div>';}
+function renderEstimate(){$("budget").innerHTML=head("4 人 AA 分帳","只計共同費用；個人機票／購物自行另計")+'<div class="total"><div><small>全團合計</small><div class="money mono" id="sumAll">'+money(sum())+'</div></div><div><small>每人均分 · '+TRIP_DATA.people+' 人</small><div class="money mono" id="sumPerson">'+money(sum()/TRIP_DATA.people)+'</div></div></div><div class="section card"><div class="section-title"><h3>共同費用項目</h3><span class="tag warn">初始為估算，非實際報價</span></div><div class="tiny muted" style="display:grid;grid-template-columns:1fr 105px 42px;gap:7px"><span>項目</span><span style="text-align:right">全團金額（NT$）</span><span></span></div>'+state.budget.map(x=>'<div class="budget-item"><input aria-label="費用名稱" maxlength="100" data-budget-name="'+esc(x.id)+'" value="'+esc(x.name)+'"><input type="number" min="0" max="100000000" step="0.01" inputmode="decimal" data-budget-amount="'+esc(x.id)+'" aria-label="'+esc(x.name)+'金額" value="'+esc(x.amount)+'"><button class="del" data-delete-budget="'+esc(x.id)+'" aria-label="刪除 '+esc(x.name)+'">×</button>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</div>').join("")+'<form id="addBudget" class="form-row"><input id="budgetName" maxlength="100" placeholder="新增費用名稱" required aria-label="新增費用名稱"><input id="budgetAmount" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" placeholder="金額" required aria-label="新增金額"><button class="btn primary" type="submit">＋ 新增</button></form><p class="note">住宿先以 NT$6,000 保守估算；租車的 NT$4,000–6,500 僅供試算，不代表實際市場或店家報價。請更新為實際含險與附加費報價。</p></div>';}
 function renderProfile(){$("profileForm").innerHTML='<div class="fields">'+TRIP_DATA.fields.map(([k,l,placeholder])=>'<div class="field '+(k==="notes"?"wide":"")+'"><label for="profile-'+k+'">'+esc(l)+'</label>'+(k==="notes"?'<textarea id="profile-'+k+'" data-profile="'+k+'" maxlength="2000" placeholder="'+esc(placeholder)+'">'+esc(state.profile[k])+'</textarea>':'<input id="profile-'+k+'" data-profile="'+k+'" maxlength="2000" placeholder="'+esc(placeholder)+'" value="'+esc(state.profile[k])+'">')+'</div>').join("")+'</div><p class="tiny muted" style="margin-top:8px">編輯後自動保存。留白欄位在總覽顯示「待填」。</p>';}
 function renderAll(){theme();renderNav();renderOverview();renderItinerary();renderStay();renderChecklist();renderBudget();renderProfile();go(current,false);save();}
 function showTools(){renderProfile();$("toolsDialog").showModal();save()}
@@ -246,7 +260,7 @@ function renderSearch(){
  TRIP_DATA.car.checks.forEach(s=>{if(s.toLowerCase().includes(term))arr.push({title:"租車確認",sub:s,attrs:'data-search-page="stay"'})});
  state.checks.forEach(s=>{if((s.text+s.cat).toLowerCase().includes(term))arr.push({title:s.text,sub:s.cat,attrs:'data-search-page="checklist"'})});
  TRIP_DATA.warnings.forEach(([t,s])=>{if((t+s).toLowerCase().includes(term))arr.push({title:t,sub:s,attrs:'data-search-page="overview"'})});
- state.budget.forEach(s=>{if((s.name+s.note).toLowerCase().includes(term))arr.push({title:s.name,sub:money(s.amount),attrs:'data-search-page="budget"'})});
+ state.budget.forEach(s=>{if((s.name+s.note).toLowerCase().includes(term))arr.push({title:s.name,sub:money(s.amount),attrs:'data-search-page="budget"'})}); state.ledger.expenses.forEach(s=>{if((s.name+memberAmounts(s.paid)).toLowerCase().includes(term))arr.push({title:s.name,sub:"實際支出 · "+cm(s.paid.reduce((a,b)=>a+b,0)),attrs:'data-search-page="budget"'})});
  out.innerHTML=arr.length?'<p class="tiny muted" style="margin-top:10px">找到 '+arr.length+' 筆</p>'+arr.slice(0,100).map(x=>'<div class="search-result"><div><b>'+esc(x.title)+'</b><p>'+esc(x.sub)+'</p></div><button class="btn small" '+x.attrs+'>前往 →</button></div>').join(""):'<div class="empty">沒有符合的項目，試試其他字詞。</div>';
 }
 document.addEventListener("click",e=>{
@@ -269,7 +283,7 @@ document.addEventListener("click",e=>{
  if(b.id==="exportBtn"){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="penghu-2027-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  if(b.id==="importBtn")$("importFile").click();
  if(b.id==="printBtn"){$("toolsDialog").close();renderItinerary();window.print()}
- if(b.id==="resetBtn"&&confirm("確定重置本機旅程？所有勾選、分帳、備註與設定將清除。建議先匯出備份。")){try{localStorage.removeItem(key)}catch(e){}state=initial();stayFilter="all";current="overview";renderAll();go("overview");$("toolsDialog").close()}
+ if(b.id==="resetBtn"&&confirm("確定重置本機旅程？所有勾選、分帳、備註與設定將清除。建議先匯出備份。")){try{localStorage.removeItem(key)}catch(e){}state=initial();ledgerEditing=null;stayFilter="all";current="overview";renderAll();go("overview");$("toolsDialog").close()}
 });
 document.addEventListener("input",e=>{
  const el=e.target,d=el.dataset;
@@ -284,11 +298,207 @@ document.addEventListener("change",e=>{
  const el=e.target,d=el.dataset;
  if(d.check){const item=state.checks.find(x=>x.id===d.check);if(item){item.done=el.checked;el.closest(".check-row").classList.toggle("done",item.done);save();updateCheckProgress();renderOverview()}return}
  if(d.budgetAmount){const item=state.budget.find(x=>x.id===d.budgetAmount);if(item)el.value=item.amount}
- if(el.id==="importFile"&&el.files[0]){const file=el.files[0];if(file.size>1000000){alert("備份過大。");el.value="";return}file.text().then(t=>{const obj=JSON.parse(t);if(obj?.version!==1||!Array.isArray(obj.checks)||!Array.isArray(obj.budget)||!obj.profile)throw new Error("format");if(confirm("匯入將取代目前本地資料，確定繼續？")){state=normalize(obj);renderAll();$("toolsDialog").close()}}).catch(()=>alert("無法匯入：請選擇本網站匯出的有效 JSON 備份。")).finally(()=>el.value="")}
+ if(el.id==="importFile"&&el.files[0]){const file=el.files[0];if(file.size>1000000){alert("備份過大。");el.value="";return}file.text().then(t=>{const obj=JSON.parse(t);if(obj?.version!==1||!Array.isArray(obj.checks)||!Array.isArray(obj.budget)||!obj.profile)throw new Error("format");if(confirm("匯入將取代目前本地資料，確定繼續？")){state=normalize(obj);ledgerEditing=null;renderAll();$("toolsDialog").close();weatherRefresh(true)}}).catch(()=>alert("無法匯入：請選擇本網站匯出的有效 JSON 備份。")).finally(()=>el.value="")}
 });
 document.addEventListener("submit",e=>{if(e.target.id==="addCheck"){e.preventDefault();const text=$("checkText").value.trim();if(!text)return;state.checks.push({id:uid(),cat:$("checkCat").value,text,done:false});save();renderChecklist();renderOverview();$("checkText").focus()}if(e.target.id==="addBudget"){e.preventDefault();const name=$("budgetName").value.trim(),amount=+$("budgetAmount").value;if(!name||!Number.isFinite(amount)||amount<0)return;state.budget.push({id:uid(),name,amount:Math.round(amount*100)/100,note:"自訂項目"});save();renderBudget();renderOverview();$("budgetName").focus()}});
 $("toolsDialog").addEventListener("close",()=>{renderOverview();renderStay();renderItinerary();save()});
 window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
-window.addEventListener("beforeprint",()=>{renderItinerary()});
-current=TRIP_DATA.pages.some(x=>x[0]===location.hash.slice(1))?location.hash.slice(1):"overview";renderAll();setInterval(countdown,30000);
+let estimateWasOpen=false;window.addEventListener("beforeprint",()=>{renderItinerary();const est=$("estimate");if(est){estimateWasOpen=est.open;est.open=true;}});window.addEventListener("afterprint",()=>{const est=$("estimate");if(est)est.open=estimateWasOpen;});
+
+/* 實際支出帳本：金額一律以整數「分」運算，避免浮點誤差。 */
+function normalizeLedger(raw){
+ const clean=vec=>TRIP_DATA.members.map((_,i)=>{const n=Number(vec?.[i]);return Number.isSafeInteger(n)&&n>=0&&n<=10000000000?n:0});
+ const result={expenses:[],transfers:[]};
+ if(!raw||typeof raw!=="object")return result;
+ if(Array.isArray(raw.expenses))for(const r of raw.expenses.slice(0,1000)){
+   if(!r||typeof r.name!=="string")continue;
+   const paid=clean(r.paid), shares=clean(r.shares),total=paid.reduce((a,b)=>a+b,0);
+   if(!total||total>10000000000||shares.reduce((a,b)=>a+b,0)!==total)continue;
+   const weights=TRIP_DATA.members.map((_,i)=>Math.min(1000000,Math.max(0,Number(r.weights?.[i])||0)));
+   result.expenses.push({id:uid(),name:safeText(r.name,100),paid,shares,mode:["equal","exact","ratio"].includes(r.mode)?r.mode:"exact",weights,created:safeText(r.created,40)});
+ }
+ if(Array.isArray(raw.transfers))for(const r of raw.transfers.slice(0,1000)){
+  if(r&&Number.isInteger(r.from)&&Number.isInteger(r.to)&&r.from>=0&&r.from<4&&r.to>=0&&r.to<4&&r.from!==r.to&&Number.isSafeInteger(r.amount)&&r.amount>0&&r.amount<=10000000000)result.transfers.push({id:uid(),from:r.from,to:r.to,amount:r.amount});
+ }
+ return result;
+}
+const cm=n=>money(n/100), mnames=TRIP_DATA.members;
+let ledgerEditing=null;
+function cents(v){if(v===""||v==null||!Number.isFinite(Number(v))||Number(v)<0||Number(v)>100000000)return null;return Math.round(Number(v)*100);}
+function splitCents(total,weights){
+ const denom=weights.reduce((a,b)=>a+b,0);if(!denom||!Number.isSafeInteger(total)||total<0)return null;
+ const raw=weights.map(w=>total*w/denom),out=raw.map(Math.floor);
+ let remain=total-out.reduce((a,b)=>a+b,0);
+ const order=raw.map((v,i)=>({i,r:v-out[i]})).sort((a,b)=>b.r-a.r||a.i-b.i);
+ for(let i=0;i<remain;i++)out[order[i%order.length].i]++;
+ return out;
+}
+function ledgerTotals(l=state.ledger){
+ const paid=[0,0,0,0],owed=[0,0,0,0],settled=[0,0,0,0];let total=0;
+ for(const x of l.expenses)for(let i=0;i<4;i++){paid[i]+=x.paid[i];owed[i]+=x.shares[i];total+=x.paid[i];}
+ for(const t of l.transfers){settled[t.from]+=t.amount;settled[t.to]-=t.amount;}
+ const net=paid.map((n,i)=>n-owed[i]+settled[i]);
+ return {paid,owed,settled,net,total};
+}
+function suggestedTransfers(net){
+ const debt=net.map((v,i)=>({i,v:-v})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+ const credit=net.map((v,i)=>({i,v})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+ const result=[];let a=0,b=0;
+ while(a<debt.length&&b<credit.length){const amount=Math.min(debt[a].v,credit[b].v);result.push({from:debt[a].i,to:credit[b].i,amount});debt[a].v-=amount;credit[b].v-=amount;if(!debt[a].v)a++;if(!credit[b].v)b++;}
+ return result;
+}
+function memberOptions(selected){return mnames.map((n,i)=>'<option value="'+i+'" '+(i===selected?"selected":"")+'>'+esc(n)+'</option>').join("");}
+function memberAmounts(vec){return vec.map((p,i)=>p?mnames[i]+" "+cm(p):"").filter(Boolean).join(" · ");}
+function expenseForm(){
+ const r=state.ledger.expenses.find(x=>x.id===ledgerEditing),total=r?r.paid.reduce((a,b)=>a+b,0):0;
+ const single=r?r.paid.filter(x=>x>0).length===1:true;const payer=r?r.paid.findIndex(x=>x>0):0;
+ const mode=r?.mode||"equal";
+ return '<form id="expenseForm" class="card ledger-edit"><div class="head"><div><h3>'+ (r?"編輯支出":"新增實際支出")+'</h3><p>可由一人或多人付款，指定實際參與分攤的人。</p></div>'+(r?'<button class="btn small" type="button" id="cancelExpense">取消編輯</button>':'')+'</div>'+
+ '<div class="fields"><div class="field"><label for="expenseTitle">項目名稱</label><input id="expenseTitle" maxlength="100" required placeholder="例如：租車、晚餐、民宿" value="'+esc(r?.name||"")+'"></div><div class="field"><label for="expenseTotal">總金額（NT$）</label><input id="expenseTotal" required inputmode="decimal" type="number" min=".01" max="100000000" step=".01" placeholder="例如 1200" value="'+(r?total/100:"")+'"></div><div class="field wide"><label for="payerMode">付款人</label><select id="payerMode">'+memberOptions(single?payer:-1)+'<option value="multi" '+(!single?"selected":"")+'>多人付款（輸入各自已付金額）</option></select></div></div>'+
+ '<div id="multiPay" '+(single?"hidden":"")+'><p class="subheading">各人實際付款金額的合計必須等於總金額。</p><div class="split-grid">'+mnames.map((n,i)=>'<div class="split-person"><label for="paid'+i+'">'+n+'</label><input id="paid'+i+'" type="number" min="0" max="100000000" step=".01" inputmode="decimal" placeholder="0" value="'+(r?r.paid[i]/100:"")+'"></div>').join("")+'</div></div>'+
+ '<div class="field"><label for="splitMode">分攤方式</label><select id="splitMode"><option value="equal" '+(mode==="equal"?"selected":"")+'>均分（指定分攤成員）</option><option value="exact" '+(mode==="exact"?"selected":"")+'>自訂每人金額</option><option value="ratio" '+(mode==="ratio"?"selected":"")+'>依比例／權重分攤</option></select></div><p class="subheading" id="splitHint"></p><div class="split-grid">'+mnames.map((n,i)=>'<div class="split-person"><label><input type="checkbox" id="splitCheck'+i+'" '+(!r||r.shares[i]>0||(r.mode==="ratio"&&r.weights[i]>0)?"checked":"")+'>'+n+'</label><input id="splitValue'+i+'" aria-label="'+n+' 分攤額或權重" type="number" inputmode="decimal" min="0" max="100000000" step=".01" value="'+esc(r?(mode==="ratio"?r.weights[i]:mode==="exact"?r.shares[i]/100:1):1)+'" '+(mode==="equal"?"hidden":"")+'></div>').join("")+'</div>'+
+ '<div class="note" id="expensePreview" aria-live="polite">填入總金額後顯示分攤明細。</div><div class="ledger-message" id="expenseError" role="status"></div><button class="btn primary" type="submit">'+(r?"確認更新":"＋ 記錄支出")+'</button></form>';
+}
+function readExpense(){
+ const name=$("expenseTitle").value.trim(),total=cents($("expenseTotal").value),payer=$("payerMode").value,mode=$("splitMode").value;
+ if(total===null||total<=0)return {error:"請輸入大於 0 的有效總金額。"};
+ let paid=[0,0,0,0];if(payer==="multi"){paid=mnames.map((_,i)=>cents($("paid"+i).value||"0"));if(paid.some(x=>x===null)||paid.reduce((a,b)=>a+b,0)!==total)return{error:"多人付款金額需合計為 "+cm(total)+"。"};}else paid[Number(payer)]=total;
+ const chosen=mnames.map((_,i)=>$("splitCheck"+i).checked);if(!chosen.some(Boolean))return {error:"至少選擇一位分攤成員。"};
+ let weights=chosen.map(x=>x?1:0),shares;
+ if(mode==="exact"){shares=chosen.map((on,i)=>on?cents($("splitValue"+i).value):0);if(shares.some(x=>x===null)||shares.reduce((a,b)=>a+b,0)!==total)return{error:"自訂分攤金額需合計為 "+cm(total)+"。"};}
+ else{if(mode==="ratio"){weights=chosen.map((on,i)=>on?Number($("splitValue"+i).value):0);if(weights.some(w=>!Number.isFinite(w)||w<0||w>1000000)||!weights.some(w=>w>0))return{error:"權重須為非負數，至少一人權重大於 0，最高每人 1,000,000。"};}shares=splitCents(total,weights);}
+ return {name,total,paid,shares,mode,weights};
+}
+function updateExpenseUI(resetMode=false){
+ if(!$("expenseForm"))return;const multi=$("payerMode").value==="multi",mode=$("splitMode").value;$("multiPay").hidden=!multi;
+ $("splitHint").textContent=mode==="equal"?"勾選的人均分，未勾選者不需負擔。":mode==="exact"?"填入有參與者的實際分攤金額（合計等於總額）。":"填權重，例如 A=2、B=1、C=1、D=0，按 2:1:1 分配。";
+ mnames.forEach((n,i)=>{const el=$("splitValue"+i);el.hidden=mode==="equal";el.disabled=!$("splitCheck"+i).checked;if(resetMode)el.value=mode==="exact"?"0":"1";});
+ const r=readExpense();$("expensePreview").textContent=r.error?r.error:"已付："+memberAmounts(r.paid)+"｜應分攤："+memberAmounts(r.shares);$("expenseError").textContent="";
+}
+function renderBudget(){
+ const estimateOpen=$("estimate")?.open;renderEstimate();const estimated=$("budget").innerHTML,t=ledgerTotals(),trans=suggestedTransfers(t.net);
+ $("budget").innerHTML=head("旅費與四人分帳","實際帳本與旅前預估分開計算")+
+ '<div class="total"><div><small>實際共同／個別支出</small><div class="money mono">'+cm(t.total)+'</div></div><div><small>尚需轉帳結算</small><div class="money mono">'+cm(trans.reduce((a,x)=>a+x.amount,0))+'</div></div></div>'+
+ section("每人結算",'<div class="ledger-summary">'+mnames.map((n,i)=>'<div class="person-card"><h3><span class="person-dot">'+n+'</span>成員 '+n+'</h3><div class="person-total '+(t.net[i]<0?"net-out":"net-in")+'">'+(t.net[i]>0?"應收 ":t.net[i]<0?"應付 ":"已平衡 ")+cm(Math.abs(t.net[i]))+'</div><div class="person-meta">已付支出 '+cm(t.paid[i])+'<br>應分攤 '+cm(t.owed[i])+'<br>已轉帳淨額 '+(t.settled[i]>0?"+":"")+cm(t.settled[i])+'</div></div>').join("")+'</div>')+
+ section("建議結算轉帳",'<div class="card">'+(trans.length?trans.map(x=>'<div class="transfer-row"><div><b>'+mnames[x.from]+' → '+mnames[x.to]+'</b><p class="muted tiny">轉帳 '+cm(x.amount)+'</p></div><button class="btn small primary" data-record-transfer="'+x.from+','+x.to+','+x.amount+'">記為已轉帳</button></div>').join(""):'<p class="muted">'+(t.total?"目前全部結清。":"尚無實際支出，新增第一筆後會自動計算。")+'</p>')+'<p class="tiny muted" style="margin-top:10px">建議以淨額消抵減少轉帳筆數。記錄不會真的轉帳，只更新本機帳本。</p></div>')+
+ section(ledgerEditing?"修改支出":"記一筆支出",expenseForm())+
+ section("實際支出明細",'<div class="card">'+(state.ledger.expenses.length?'<div class="ledger-rows">'+state.ledger.expenses.map(x=>'<div class="ledger-row"><div class="ledger-row-head"><b>'+esc(x.name)+'</b><strong>'+cm(x.paid.reduce((a,b)=>a+b,0))+'</strong></div><p class="tiny muted">付款：'+esc(memberAmounts(x.paid))+'</p><p class="tiny muted">分攤：'+esc(memberAmounts(x.shares))+'</p><div class="toolbar"><button class="btn small" data-edit-expense="'+esc(x.id)+'">編輯</button><button class="btn small danger" data-delete-expense="'+esc(x.id)+'">刪除</button></div></div>').join("")+'</div>':'<p class="empty">尚未記錄支出。</p>')+'</div>')+
+ section("自行記錄還款",'<div class="card ledger-edit"><form id="transferForm"><div class="fields"><div class="field"><label for="transferFrom">轉出成員</label><select id="transferFrom">'+memberOptions(1)+'</select></div><div class="field"><label for="transferTo">收款成員</label><select id="transferTo">'+memberOptions(0)+'</select></div><div class="field wide"><label for="transferAmount">已轉帳金額（NT$）</label><input id="transferAmount" type="number" min=".01" max="100000000" step=".01" required inputmode="decimal" placeholder="例如 300"></div></div><p class="ledger-message" id="transferError" role="status"></p><button class="btn primary" type="submit">記錄已轉帳</button></form></div><div class="card" style="margin-top:10px">'+(state.ledger.transfers.length?state.ledger.transfers.map(x=>'<div class="transfer-row"><div><b>'+mnames[x.from]+' → '+mnames[x.to]+'</b><p class="tiny muted">'+cm(x.amount)+'</p></div><button class="btn small danger" data-delete-transfer="'+esc(x.id)+'">撤銷記錄</button></div>').join(""):'<p class="muted">尚無還款紀錄。</p>')+'</div>')+
+ '<details class="estimate" id="estimate" '+(estimateOpen?'open':'')+'><summary>旅前預算估算（非實際欠款）</summary><div>'+estimated+'</div></details><p class="note">帳本與預估金額互相獨立，A–D 是匿名代號。所有款項只存於本機，不會同步同行者，也不會自動付款。請定期從設定匯出備份。</p>';
+ updateExpenseUI();
+}
+function ledgerCommit(){ledgerEditing=null;save();renderBudget();renderOverview();}
+document.addEventListener("input",e=>{if(e.target.closest("#expenseForm"))updateExpenseUI()});
+document.addEventListener("change",e=>{if(e.target.closest("#expenseForm"))updateExpenseUI(e.target.id==="splitMode")});
+document.addEventListener("submit",e=>{
+ if(e.target.id==="expenseForm"){e.preventDefault();const x=readExpense();if(x.error||!x.name){$("expenseError").textContent=x.error||"請輸入項目名稱。";return}const row={id:ledgerEditing||uid(),name:x.name,paid:x.paid,shares:x.shares,mode:x.mode,weights:x.weights,created:new Date().toISOString()};const at=state.ledger.expenses.findIndex(r=>r.id===ledgerEditing);if(at>=0)state.ledger.expenses[at]=row;else state.ledger.expenses.unshift(row);ledgerCommit();return}
+ if(e.target.id==="transferForm"){e.preventDefault();const from=+$("transferFrom").value,to=+$("transferTo").value,amount=cents($("transferAmount").value);if(from===to||amount===null||amount<=0){$("transferError").textContent="付款與收款者必須不同，金額須大於 0。";return}state.ledger.transfers.unshift({id:uid(),from,to,amount});ledgerCommit()}
+});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(b.id==="cancelExpense"){ledgerEditing=null;renderBudget()}
+ if(d.editExpense){ledgerEditing=d.editExpense;renderBudget();$("expenseForm").scrollIntoView({block:"start",behavior:"smooth"});}
+ if(d.deleteExpense&&confirm("確定刪除此筆支出？結算餘額將重新計算。")){state.ledger.expenses=state.ledger.expenses.filter(x=>x.id!==d.deleteExpense);ledgerCommit()}
+ if(d.recordTransfer){const [from,to,amount]=d.recordTransfer.split(",").map(Number);if(confirm("確認 "+mnames[from]+" 已實際轉帳給 "+mnames[to]+" "+cm(amount)+"？這只記錄還款，不會真的付款。")){state.ledger.transfers.unshift({id:uid(),from,to,amount});ledgerCommit()}}
+ if(d.deleteTransfer&&confirm("撤銷這筆已轉帳紀錄？")){state.ledger.transfers=state.ledger.transfers.filter(x=>x.id!==d.deleteTransfer);ledgerCommit()}
+});
+
+
+/* 天氣：中央氣象署開放資料優先；未設定 key 時以 Open-Meteo 提供清楚標示的備援。
+   授權碼只傳給 CWA，不寫進原始碼、不放進備份或 query string 以外的站內網址。 */
+const weatherKeyName="penghu-2027-cwa-key",weatherCacheName="penghu-2027-weather-cache";
+let cwaKey="",wxRecord=null,wxLoading=false,wxError="",wxRequest=0;
+try{cwaKey=localStorage.getItem(weatherKeyName)||"";const c=JSON.parse(localStorage.getItem(weatherCacheName)||"null");if(c&&c.town===state.weatherTown&&Date.now()-c.fetched<86400000&&Array.isArray(c.days))wxRecord=c;}catch(e){}
+function wxNum(v){if(v==null||v===""||!Number.isFinite(Number(v))||Number(v)<=-90)return null;return Number(v);}
+function wxText(v){return v==null||v===""||v==="-"||v==="--"||Number(v)<=-90?"—":String(v);}
+function wxValue(v,suffix=""){const n=wxNum(v);return n===null?"—":String(Math.round(n*10)/10)+suffix;}
+function wxDate(v){return typeof v==="string"&&v.length>=10?v.slice(0,10):"";}
+function wxTime(v){if(!v)return "時間未提供";return String(v).replace("T"," ").slice(0,16);}
+function compass(x){const n=wxNum(x);if(n===null)return wxText(x);return ["北","東北","東","東南","南","西南","西","西北"][Math.round(n/45)%8]+"風";}
+function wxCode(code){const n=Number(code);if(code==null||!Number.isFinite(n))return "—";if(n===0)return "晴";if(n<=2)return "晴時多雲";if(n===3)return "陰天";if(n<=48)return "霧";if(n<=57)return "毛毛雨";if(n<=67)return "雨";if(n<=77)return "雪";if(n<=82)return "陣雨";if(n<=86)return "陣雪";return "雷雨";}
+function wxIcon(t){return /雷/.test(t)?"⛈":/雨/.test(t)?"🌧":/陰|雲/.test(t)?"☁":/霧/.test(t)?"🌫":/晴/.test(t)?"☀":"🌤";}
+function weatherTownSelect(){return Object.keys(TRIP_DATA.weather.towns).map(n=>'<option '+(state.weatherTown===n?"selected":"")+'>'+esc(n)+'</option>').join("");}
+function renderWeather(){
+ const root=$("overview");if(!root)return;let panel=$("weatherPanel");if(!panel){panel=document.createElement("section");panel.id="weatherPanel";panel.className="weather-panel";const stats=root.querySelector(".stats");if(stats)stats.after(panel);else root.prepend(panel);}
+ const record=wxRecord&&wxRecord.town===state.weatherTown?wxRecord:null,cur=record?.current;const source=record?.source||"中央氣象署 / Open-Meteo 備援";
+ const age=record?Math.round((Date.now()-record.fetched)/60000):0,stale=record&&(age>=30||!!wxError);
+ const dateMatch=record?.days.some(d=>d.date>=TRIP_DATA.start.slice(0,10)&&d.date<=TRIP_DATA.end.slice(0,10));
+ const wind=wxNum(cur?.wind),gust=wxNum(cur?.gust);const warning=(wind!==null&&wind>=10)||(gust!==null&&gust>=15);
+ const currentHtml=cur?'<div class="wx-current"><div><small>'+esc(cur.label)+'</small><div style="display:flex;align-items:center;gap:9px;margin:5px 0"><span style="font-size:26px">'+wxIcon(cur.weather)+'</span><strong>'+esc(wxValue(cur.temp,"°C"))+'</strong></div><p>'+esc(wxText(cur.weather))+(cur.feels==null?"":" · 體感 "+esc(wxValue(cur.feels,"°C")))+'</p><small>'+esc(wxTime(cur.time))+'</small></div><div><small>風況</small><p style="font-weight:800;font-size:17px">'+esc(wxValue(cur.wind," m/s"))+'</p><p>'+esc(wxText(cur.dir))+'</p><p>陣風 '+esc(wxValue(cur.gust," m/s"))+'</p><p>濕度 '+esc(wxValue(cur.humidity,"%"))+'</p></div></div>':'<div class="note">目前沒有有效觀測／即時模式資料。</div>';
+ panel.innerHTML='<div class="wx-top"><div><div class="kicker">澎湖天氣 · '+esc(source)+'</div><h3>海風與天氣預報</h3></div><div class="wx-controls"><select id="wxTown" aria-label="選擇預報鄉鎮">'+weatherTownSelect()+'</select><button id="wxRefresh" type="button" class="btn small" '+(wxLoading?"disabled":"")+'>'+(wxLoading?"更新中…":"↻ 更新")+'</button><button id="wxSetup" class="btn small" type="button">API 設定</button></div></div>'+
+ '<div class="wx-body">'+(record?currentHtml:'<div class="note">'+(wxLoading?"正在連線至天氣服務…":"尚無可用天氣資料。可按更新或設定中央氣象署授權碼。")+'</div>')+
+ (record?.days?.length?'<div class="wx-forecast">'+record.days.slice(0,7).map(d=>'<div class="wx-day"><b>'+esc(d.date.slice(5).replace("-","/"))+' '+wxIcon(d.weather)+'</b><div>'+esc(wxText(d.weather))+'</div><b>'+esc(wxValue(d.min,"°"))+' / '+esc(wxValue(d.max,"°"))+'</b><div>雨 '+esc(wxValue(d.pop,"%"))+'</div><div>風 '+esc(wxValue(d.wind," m/s"))+'</div></div>').join("")+'</div>':'')+
+ (record?'<p class="wx-small">'+(stale?"快取／部分資料 · ":"")+'擷取時間 '+esc(wxTime(record.localTime))+'｜'+(dateMatch?"已涵蓋部分旅遊日期，請留意預報變化。":"顯示目前起算的近期預報，尚未涵蓋旅遊日期。")+'</p>':'')+
+ (warning?'<div class="alert"><strong>風勢偏強，建議採室內備案。</strong><p class="tiny">這是依風速的通用提醒，非氣象署警特報；仍須查看正式預報、陣風及現場條件。</p></div>':'')+
+ (wxError?'<p class="wx-small" role="status">'+esc(wxError)+'</p>':'')+
+ '<div class="toolbar"><a class="btn small" href="'+TRIP_DATA.weather.web+'" target="_blank" rel="noopener noreferrer">氣象署官方預報 ↗</a><a class="btn small" href="https://www.cwa.gov.tw/V8/C/P/Warning/Warning.html" target="_blank" rel="noopener noreferrer">氣象警特報 ↗</a>'+(cwaKey?'<span class="tag">已設定氣象署授權碼</span>':'<span class="tag warn">尚未設定氣象署授權碼</span>')+'</div><p class="wx-small">即時觀測與預報來源不同。中央氣象署即時觀測為馬公澎湖測站；鄉鎮選單適用於預報。免授權碼時使用 Open-Meteo 模式估算，並非氣象署資料。離線可保留最近快取。</p></div>';
+}
+function wxLocalNow(){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date());}
+async function timedJson(url){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),12000);try{const response=await fetch(url,{signal:ac.signal,cache:"no-store",referrerPolicy:"no-referrer"});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();if(data.error||data.success===false||data.success==="false")throw new Error("API error");return data;}finally{clearTimeout(timer)}}
+function cwaURL(dataset,k,params={}){const url=new URL("https://opendata.cwa.gov.tw/api/v1/rest/datastore/"+dataset);url.searchParams.set("Authorization",k);url.searchParams.set("format","JSON");for(const [p,v] of Object.entries(params))url.searchParams.set(p,v);return url.href;}
+function arrayOf(v){return Array.isArray(v)?v:v?[v]:[];}
+function parseCwaObs(json){
+ const rs=json?.records||json?.Records||{}, stations=arrayOf(rs.Station||rs.station);
+ const s=stations.find(x=>String(x.StationId||x.StationID||x.stationId)===TRIP_DATA.weather.stationId)||stations.find(x=>(x.StationName||x.stationName)==="澎湖");
+ if(!s)return null;const w=s.WeatherElement||s.weatherElement||{}, g=w.GustInfo||w.gustInfo||{},old=Array.isArray(w)?Object.fromEntries(w.map(e=>[e.elementName,e.elementValue])):{};
+ const wind=wxNum(w.WindSpeed??old.WDSD),temp=wxNum(w.AirTemperature??old.TEMP);if(temp===null&&wind===null)return null;
+ return {label:"澎湖測站 467350 · 實測",temp,wind,dir:compass(w.WindDirection??old.WDIR),gust:wxNum(g.PeakGustSpeed??w.PeakGustSpeed??old.H_FX),humidity:wxNum(w.RelativeHumidity??(old.HUMD==null?null:Number(old.HUMD)*100)),weather:wxText(w.Weather??old.Weather),time:s.ObsTime?.DateTime||s.obsTime?.dateTime||s.DateTime||s.time?.obsTime};
+}
+function parseCwaForecast(json,town){
+ const rs=json?.records||json?.Records||json?.cwaopendata?.Dataset||{};const groups=arrayOf(rs.Locations||rs.locations);
+ const loc=groups.flatMap(g=>arrayOf(g.Location||g.location)).find(l=>(l.LocationName||l.locationName)===town);if(!loc)return [];
+ const ds={};const aliases={MinT:"MinTemperature",MaxT:"MaxTemperature",PoP12h:"ProbabilityOfPrecipitation",PoP:"ProbabilityOfPrecipitation",WS:"WindSpeed",WD:"WindDirection",Wx:"Weather"};
+ const validNum=v=>wxNum(v);
+ for(const e of arrayOf(loc.WeatherElement||loc.weatherElement)){
+  const name=e.ElementName||e.elementName;
+  for(const v of arrayOf(e.Time||e.time)){
+   const date=wxDate(v.StartTime||v.startTime||v.DataTime||v.dataTime);if(!date)continue;
+   const d=ds[date]||={date,min:null,max:null,pop:null,wind:null,weather:"—"};
+   const ev=arrayOf(v.ElementValue||v.elementValue),vals={};
+   for(const a of ev){for(const [k,val] of Object.entries(a||{}))if(k!=="value"&&k!=="measures")vals[k]=val;if(a?.value!==undefined&&aliases[name]&&!Object.hasOwn(vals,aliases[name]))vals[aliases[name]]=a.value;}
+   const min=validNum(vals.MinTemperature),max=validNum(vals.MaxTemperature),pop=validNum(vals.ProbabilityOfPrecipitation),wind=validNum(vals.WindSpeed);
+   if(min!==null)d.min=d.min===null?min:Math.min(d.min,min);if(max!==null)d.max=d.max===null?max:Math.max(d.max,max);if(pop!==null&&pop>=0&&pop<=100)d.pop=d.pop===null?pop:Math.max(d.pop,pop);if(wind!==null&&wind>=0)d.wind=d.wind===null?wind:Math.max(d.wind,wind);
+   if(vals.Weather&&wxText(vals.Weather)!=="—"&&(d.weather==="—"||/雨/.test(vals.Weather)))d.weather=String(vals.Weather);
+  }
+ }
+ return Object.values(ds).sort((a,b)=>a.date.localeCompare(b.date)).filter(d=>d.min!==null||d.max!==null||d.weather!=="—").slice(0,7);
+}
+async function openMeteo(town){
+ const [lat,lon]=TRIP_DATA.weather.towns[town],url=new URL("https://api.open-meteo.com/v1/forecast");
+ for(const [k,v] of Object.entries({latitude:lat,longitude:lon,timezone:"Asia/Taipei",wind_speed_unit:"ms",forecast_days:7,current:"temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max"}))url.searchParams.set(k,v);
+ const j=await timedJson(url.href),c=j.current,d=j.daily;
+ if(!c||!d||!Array.isArray(d.time))throw new Error("format");
+ return {source:"Open-Meteo（免金鑰備援，非氣象署）",current:{label:town+" · 模式估算",temp:c.temperature_2m,feels:c.apparent_temperature,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,dir:compass(c.wind_direction_10m),humidity:c.relative_humidity_2m,time:c.time,weather:wxCode(c.weather_code)},days:d.time.map((date,i)=>({date,min:d.temperature_2m_min?.[i],max:d.temperature_2m_max?.[i],weather:wxCode(d.weather_code?.[i]),pop:d.precipitation_probability_max?.[i],wind:d.wind_speed_10m_max?.[i]}))};
+}
+async function weatherRefresh(force=false){
+ if(wxLoading&&!force)return;
+ if(!force&&wxRecord?.town===state.weatherTown&&Date.now()-wxRecord.fetched<15*60000&&((!!cwaKey)===wxRecord.source.startsWith("中央氣象署")))return;
+ const req=++wxRequest,town=state.weatherTown,k=cwaKey;wxLoading=true;wxError="";renderWeather();
+ let result=null,notice="";
+ try{
+  if(k){const [o,f]=await Promise.allSettled([timedJson(cwaURL(TRIP_DATA.weather.observation,k,{StationId:TRIP_DATA.weather.stationId})),timedJson(cwaURL(TRIP_DATA.weather.forecast,k))]);
+   const current=o.status==="fulfilled"?parseCwaObs(o.value):null,days=f.status==="fulfilled"?parseCwaForecast(f.value,town):[];
+   if(current||days.length){result={source:"中央氣象署 CWA",current,days};if(!current||!days.length)notice="氣象署部分資料無法取得，請按更新或查閱官網。";}
+   else notice="中央氣象署 API 暫時無法取得資料；請確認授權碼、網路及瀏覽器跨來源限制。已嘗試免金鑰備援。";
+  }
+  if(!result)result=await openMeteo(town);
+  if(req!==wxRequest)return;
+  wxRecord={...result,town,fetched:Date.now(),localTime:wxLocalNow()};wxError=notice;
+  try{localStorage.setItem(weatherCacheName,JSON.stringify(wxRecord))}catch(e){}
+ }catch(e){if(req!==wxRequest)return;wxError=(notice?notice+" ":"")+"目前無法取得天氣資料，請稍後重試或前往官方預報。若顯示快取，請勿當成最新預報。";}
+ finally{if(req===wxRequest){wxLoading=false;renderWeather();}}
+}
+function openWeatherSetup(){
+ let dialog=$("weatherDialog");if(!dialog){dialog=document.createElement("dialog");dialog.id="weatherDialog";document.body.append(dialog);}
+ dialog.innerHTML='<div class="dialog-head"><h2>中央氣象署 API 設定</h2><button class="icon-btn" data-close="weatherDialog" aria-label="關閉">×</button></div><p>至中央氣象署開放資料平台註冊／登入，取得個人的 API 授權碼。填在此處即可直接連線，不需要提供給任何人。</p><div class="field" style="margin-top:12px"><label for="cwaKeyInput">氣象署授權碼</label><input type="password" id="cwaKeyInput" autocomplete="off" spellcheck="false" placeholder="CWA-..." value="'+esc(cwaKey)+'"></div><div class="check-row"><label><input type="checkbox" id="rememberCwa" '+(cwaKey?"checked":"")+'><span>記住授權碼於本機瀏覽器（不要在共用裝置勾選）</span></label></div><p class="tiny muted">純前端網站無法提供伺服器級金鑰保護，授權碼只在此瀏覽器儲存及傳送至氣象署，未寫入 GitHub、不包含於旅程備份。若不記住，關閉或重新載入頁面後需重填。</p><div class="toolbar" style="margin-top:12px"><a class="btn" href="'+TRIP_DATA.weather.official+'" target="_blank" rel="noopener noreferrer">申請／取得授權碼 ↗</a><button class="btn primary" id="saveCwaKey">儲存並更新</button><button class="btn danger" id="clearCwaKey">清除授權碼</button></div><p id="wxSetupStatus" class="ledger-message" role="status"></p>';
+ dialog.showModal();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="wxRefresh")weatherRefresh(true);
+ if(b.id==="wxSetup")openWeatherSetup();
+ if(b.id==="saveCwaKey"){const value=$("cwaKeyInput").value.trim();if(!value||value.length>250||/\s/.test(value)){$("wxSetupStatus").textContent="請輸入有效授權碼（不要包含空白）。";return}cwaKey=value;try{if($("rememberCwa").checked)localStorage.setItem(weatherKeyName,value);else localStorage.removeItem(weatherKeyName)}catch(e){}$("weatherDialog").close();wxRecord=null;weatherRefresh(true)}
+ if(b.id==="clearCwaKey"){cwaKey="";try{localStorage.removeItem(weatherKeyName);localStorage.removeItem(weatherCacheName)}catch(e){}$("weatherDialog").close();wxRecord=null;weatherRefresh(true)}
+});
+document.addEventListener("change",e=>{if(e.target.id==="wxTown"&&Object.hasOwn(TRIP_DATA.weather.towns,e.target.value)){state.weatherTown=e.target.value;save();wxRecord=null;weatherRefresh(true)}});
+
+current=TRIP_DATA.pages.some(x=>x[0]===location.hash.slice(1))?location.hash.slice(1):"overview";renderAll();setInterval(countdown,30000);weatherRefresh(false);setInterval(()=>{if(!document.hidden)weatherRefresh(false)},20*60*1000);
 </script></body></html>
